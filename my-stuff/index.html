@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Stuff 我的物品檔案</title>
+<meta name="description" content="記錄家中物品、庫存、位置與有效期限，離線也能使用。">
+<meta name="theme-color" content="#f6f5ef" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1a1917" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Stuff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans:wght@300;400&display=swap" media="print" onload="this.media='all'">
+<script src="store.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="in">
+  <div class="bar"><span>MY STUFF</span><span id="sy" role="status">載入中</span></div>
+  <div class="ti">
+    <svg viewBox="0 0 92 96" aria-hidden="true"><path d="M7 12.6 C30 11.4 62 12.8 85.4 11.8 L84.6 88 C60 89.2 32 87.8 7.6 88.8 Z"/><path d="M10.6 15.8 L82 15.2 M10.4 38.6 C34 37.8 58 39 82.2 38 M10.8 62.4 C36 61.6 60 62.8 81.8 62"/><path d="M18 38 V25.4 h7.4 V38 M20 25 v-4 h3.6 v4 M31.6 38 C30.6 32 31 29.6 34 28.6 L34.2 24.6 h5 L39.4 28.6 C42.6 30 42.6 33 41.8 38 M50 37.8 L48.6 27.4 h12.6 L60 37.8 M55 27 C54.6 22.4 51.6 21 49.4 20.6 M55 27 C55.4 23 58.6 20.8 61.2 21.4 M68 38 V22.6 M71.4 38 V22.4 M75 38 L78.6 23.4"/><path d="M17.6 62 V48.6 h20 V62 M17.6 53 h20 M44.6 62 C43.6 54 44 50 48.6 49.8 h7 C60 50 60.6 54 59.8 62 M46.8 49.6 v-3.4 h10.8 v3.4 M67 61.8 V45.6 h9.8 V61.8 M67 50 h9.8"/><path d="M46 63 V87.6 M36.6 74.6 h4.4 M51 74.6 h4.4 M13.6 89 V93.4 M78.8 88.8 V93.2"/></svg>
+    <div><h1>MY STUFF<br>ARCHIVE</h1><p>我的物品檔案</p></div>
+  </div>
+  <div class="fig"><span><b id="n1">–</b>件</span><span><b id="n2">–</b>種物品</span><span><b id="n3">–</b>個子分類</span></div>
+  <nav id="tabs" aria-label="分類"></nav>
+  <button id="due" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2Z M12 10v5 M12 17.4v.6"/></svg><span id="duet"></span><span id="dues"></span></button>
+</header>
+<main class="in">
+  <div class="tools"><input id="s" type="search" placeholder="Search…" aria-label="搜尋物品"><select id="o" aria-label="排序"><option value="def">依子分類</option><option value="new">最新加入</option><option value="exp">效期優先</option><option value="nam">名稱</option></select><button id="plus" type="button" aria-label="新增物品" aria-expanded="false">＋</button></div>
+  <section id="add" aria-label="新增物品" hidden><form id="qf" autocomplete="off">
+    <label class="w">名稱<input id="qn" required maxlength="120" enterkeyhint="done"></label>
+    <label>分類<select id="qc"></select></label>
+    <label>子分類<select id="qs"></select><input id="qsn" maxlength="40" placeholder="新子分類名稱" aria-label="新子分類名稱" hidden></label>
+    <label>價格<input id="qp" inputmode="decimal"></label>
+    <label>位置<input id="ql" list="places" maxlength="60"></label>
+    <label class="w">有效期限<input id="qe" type="date"></label>
+    <div class="w end"><label class="pic"><span id="qpl">加照片</span><input id="qf-pic" type="file" accept="image/*" aria-label="加照片"></label><button class="go">加入</button></div>
+  </form></section>
+  <p id="note" role="status" hidden></p>
+  <datalist id="places"></datalist>
+  <div id="chips" role="group" aria-label="子分類" hidden></div>
+  <ul id="list"></ul>
+  <button id="more" type="button" hidden>顯示更多</button>
+  <div id="none" hidden></div>
+  <div class="set"><label for="cur">幣別<select id="cur"></select></label><button class="btn" id="csv" type="button">匯出 CSV</button><button class="btn" id="bak" type="button">備份</button><button class="btn" id="imp" type="button">匯入</button><input id="impf" type="file" accept=".json,.csv,application/json,text/csv" aria-label="匯入檔案" hidden><button class="btn" id="inst" type="button" hidden>安裝 App</button>
+    <p class="tip">資料只存在這台裝置的瀏覽器裡，請定期按「備份」保存一份。</p></div>
+</main>
+<dialog id="ed" aria-labelledby="edh"><form id="ef" autocomplete="off">
+  <h2 id="edh" class="w">編輯物品</h2>
+  <img id="eimg" class="w" alt="物品照片" hidden>
+  <label class="w">名稱<input id="en" required maxlength="120"></label>
+  <label><span>單價（<span id="epc">TWD</span>）</span><input id="ep" inputmode="decimal"></label>
+  <label>庫存<input id="eq" type="number" min="0" max="9999" step="1"></label>
+  <label>分類<select id="ec"></select></label>
+  <label>子分類<select id="es"></select><input id="esn" maxlength="40" placeholder="新子分類名稱" aria-label="新子分類名稱" hidden></label>
+  <label class="w">位置<input id="el" list="places" maxlength="60"></label>
+  <label>有效期限<input id="ex" type="date"></label>
+  <label>購買日期<input id="edt" type="date"></label>
+  <label class="w">備註<textarea id="et" rows="3" maxlength="2000"></textarea></label>
+  <div class="w end"><label class="pic"><span id="epl">加照片</span><input id="e-pic" type="file" accept="image/*" aria-label="選擇照片"></label><button type="button" class="btn" id="erm">移除照片</button></div>
+  <p id="enote" class="w" role="status" hidden></p>
+  <div class="w end"><button class="go">儲存</button><button type="button" class="btn" id="ecl">取消</button><button type="button" class="del" id="edl">刪除</button></div>
+</form></dialog>
+<div id="msg" role="status" hidden><span></span><button type="button" hidden>復原</button></div>
+</body>
+</html>
