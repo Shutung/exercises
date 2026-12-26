@@ -7,7 +7,8 @@ self.addEventListener('install', e => e.waitUntil(
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 async function shell(e) {
-  const cache = await caches.open(SHELL), key = e.request.mode === 'navigate' ? './' : e.request;
+  const cache = await caches.open(SHELL), home = new URL('./', location).pathname;
+  const key = [home, home + 'index.html'].includes(new URL(e.request.url).pathname) ? './' : e.request;
   const net = fetch(e.request.url, { cache: 'no-cache' }).then(async r => { if (r.ok) await cache.put(key, r.clone()); return r });
   e.waitUntil(net.catch(() => {}));
   const hit = await cache.match(key, { ignoreSearch: true });

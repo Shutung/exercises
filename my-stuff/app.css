@@ -74,3 +74,7 @@ input[type=search]{font-size:16px}
 .in{padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 .set{padding-bottom:env(safe-area-inset-bottom,0px)}
 .tip{flex-basis:100%;font-size:13px;color:var(--soft)}
+.tools.view{grid-template-columns:minmax(0,1fr)}
+#list.view li{grid-template-columns:minmax(0,1fr)}
+#list .row{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;padding:14px 0}
+.end-tip{margin:32px 0 60px}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Stuff 公開清單</title>
+<meta name="description" content="我的物品檔案（公開檢視）">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans:wght@300;400&display=swap" media="print" onload="this.media='all'">
+<script src="view.js" defer></script>
+</head>
+<body>
+<header class="in">
+  <div class="bar"><span>MY STUFF</span></div>
+  <div class="ti"><div><h1>MY STUFF<br>ARCHIVE</h1><p>公開清單</p></div></div>
+  <div class="fig"><span><b id="n1">–</b>件</span><span><b id="n2">–</b>種物品</span></div>
+  <nav id="tabs" aria-label="分類"></nav>
+</header>
+<main class="in">
+  <div class="tools view"><input id="s" type="search" placeholder="Search…" aria-label="搜尋物品"></div>
+  <ul id="list" class="view"></ul>
+  <div id="none" role="status">載入中…</div>
+  <p class="tip end-tip"><span id="when"></span></p>
+</main>
+</body>
+</html>

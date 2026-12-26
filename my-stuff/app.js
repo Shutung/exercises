@@ -59,9 +59,9 @@ function list(){
   $('none').innerHTML=!items.length?'<b>檔案還是空的</b>按右上方的 ＋，從你現在所在的房間開始記錄。':q?'<b>找不到符合的物品</b>換個關鍵字試試。':'<b>這一區還沒有物品</b>按 ＋ 加入第一件。';
 }
 
-async function shrink(f){
+async function shrink(f,max=1200){
   const u=URL.createObjectURL(f);
-  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth*k);c.height=Math.max(1,im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('blob')),'image/jpeg',.82))}
+  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth*k);c.height=Math.max(1,im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('blob')),'image/jpeg',.82))}
   finally{URL.revokeObjectURL(u)}
 }
 const drop=id=>{if(id)assets?.delete(id).catch(()=>{})};
@@ -157,6 +157,17 @@ $('bak').onclick=async()=>{
     for(const p of await store.exportPhotos())if(used.has(p.id))photos.push({id:p.id,data:await toData(p.blob)});
     await save('my-stuff-backup.json','application/json',JSON.stringify({app:'my-stuff',version:1,currency:cur,items,photos}));
   }catch(e){say('備份沒有完成，請再試一次。')}
+};
+
+// A public copy: only name, category, stock and a small photo. No prices, places, notes or dates.
+$('pub').onclick=async()=>{
+  if(!ready)return;
+  if(!items.length)return say('還沒有物品可以公開。');
+  try{
+    const pics=new Map((await store.exportPhotos()).map(p=>[p.id,p.blob])),out=[];
+    for(const x of [...items].sort((a,b)=>(b.at||0)-(a.at||0)))out.push({name:x.name,cat:cz(x.cat),sub:x.sub?sz(x.sub):'',qty:left(x),photo:pics.has(x.photo)?await toData(await shrink(pics.get(x.photo),480)):''});
+    await save('list.json','application/json',JSON.stringify({updated:new Date().toLocaleDateString('zh-TW'),items:out}));
+  }catch(e){say('公開清單沒有完成，請再試一次。')}
 };
 
 const str=(v,n)=>String(v??'').trim().slice(0,n),day=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';

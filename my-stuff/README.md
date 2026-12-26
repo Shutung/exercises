@@ -23,10 +23,20 @@ Items and photos are stored only in the browser on that device. They do not sync
 
 To move from the original Claude artifact: press 匯出 CSV there and 匯入 here. CSV does not contain photos.
 
+## Public view-only list
+
+`view.html` shows a copy of your items that anyone can read but not change.
+
+1. In the app, press **公開清單**. It makes `list.json` with names, categories, stock and small photos. Prices, places, notes and dates are left out.
+2. Upload `list.json` into this folder, on the branch GitHub Pages uses.
+
+Repeat both steps to update it. Anything uploaded is public and stays in the repository's history even after it is replaced.
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html`, `app.css`, `app.js` | The interface |
+| `view.html`, `view.js` | The public view-only page |
 | `store.js` | On-device storage (IndexedDB) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and installing |
